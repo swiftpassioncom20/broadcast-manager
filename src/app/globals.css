@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'LINE Seed Sans TH', 'Noto Sans Thai', system-ui, sans-serif;
+  --color-navy: #1e40af;
+  --color-navy-dark: #14296b;
+  --color-navy-deep: #0f1f52;
+  --color-royal: #3b82f6;
+  --color-canvas: #f4f7fc;
+  --color-ink: #1e293b;
+  --color-dim: #5b6b83;
+  --color-line: #e2e8f0;
+  --color-wash: #eef3fd;
+}
+
+@layer base {
+  * { border-color: var(--color-line); }
+  html, body { height: 100%; }
+  body { background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  button:not(:disabled), [role='button'], select, label:has(input) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-royal); outline-offset: 2px; }
+  ::placeholder { color: #7a889d; }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+@layer utilities {
+  .thin-scroll { scrollbar-width: thin; scrollbar-color: #c3cfe2 transparent; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
